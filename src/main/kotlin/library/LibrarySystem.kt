@@ -1,3 +1,6 @@
+package library
+
+import library.Loan
 import java.time.LocalDate
 
 class LibrarySystem(
@@ -11,16 +14,17 @@ class LibrarySystem(
         val activeLoans = library.getLoans().filter { it.isActive() }
 
         if (activeLoans.any { it.book == book }) {
-            error("Book $book already loaned")
+            error("library.Book $book already loaned")
         }
 
         val userActiveLoanCount = activeLoans.count { it.user == user }
 
         if (userActiveLoanCount >= MAX_LOANS) {
-            error("User ${user.name} reached loan limit")
+            error("library.User ${user.name} reached loan limit")
         }
 
-        library.addLoan(Loan(
+        library.addLoan(
+            Loan(
             book, user,
             loanDate = LocalDate.now(),
             returnDate = null
