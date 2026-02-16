@@ -1,6 +1,5 @@
 package library
 
-import library.Loan
 import java.time.LocalDate
 
 class LibrarySystem(
